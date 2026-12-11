@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "owlstat-skills",
+  "description": "Instagram skills for Claude that work on your account's real numbers",
+  "owner": { "name": "OwlStat", "url": "https://owlstat.io" },
+  "plugins": [
+    {
+      "name": "owlstat-skills",
+      "description": "Audit, week plan, competitors, reels, carousels and profile score, on real Instagram data through the OwlStat MCP.",
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/owlstat/owlstat-skills"
+    }
+  ]
+}

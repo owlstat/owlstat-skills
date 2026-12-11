@@ -1,0 +1,10 @@
+{
+  "name": "owlstat-skills",
+  "description": "Six Claude skills that run an Instagram account on its real numbers: audit against the account's own median, a week plan from its own posting history, competitor outliers, reels and carousels built on what already worked, and a profile score out of 100. Live data through the OwlStat MCP; without it, every skill works from what you paste.",
+  "version": "0.1.0",
+  "author": { "name": "OwlStat", "url": "https://owlstat.io" },
+  "homepage": "https://github.com/owlstat/owlstat-skills",
+  "repository": "https://github.com/owlstat/owlstat-skills",
+  "license": "MIT",
+  "keywords": ["instagram", "analytics", "reels", "carousel", "competitors", "mcp", "owlstat"]
+}
