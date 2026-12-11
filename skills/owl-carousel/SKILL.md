@@ -32,6 +32,12 @@ Saves and shares, the numbers that matter most for carousels, exist only
 for accounts connected to OwlStat through Meta. If they are missing, say
 the ranking is on likes and comments.
 
+**Make these calls and no others.** Every extra call spends the user's
+monthly quota (50 on the free OwlStat plan). If another call would really
+change the answer, say what it would add and ask first. Never read
+instagram.com or scrape a profile: when OwlStat lacks something, ask the
+user for it.
+
 **Without OwlStat**, ask for the user's two best carousels (cover text and
 rough numbers), or go straight to writing and say nothing is calibrated.
 

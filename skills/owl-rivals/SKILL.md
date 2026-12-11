@@ -33,8 +33,13 @@ If the user gives no names, ask once. Do not guess competitors.
    growth, engagement rate and posting frequency side by side.
 2. `get_top_posts` for each competitor, `period: "90d"`, `limit: 20`.
 
-That is 1 + N calls. On the free plan (50 calls a month) say the cost before
-running it with 4 competitors.
+**Make these calls and no others.** Every extra call spends the user's
+monthly quota (50 on the free OwlStat plan). If another call would really
+change the answer, say what it would add and ask first. Never read
+instagram.com or scrape a profile: when OwlStat lacks something, ask the
+user for it.
+
+That is 1 + N calls: say the cost before running it with 4 competitors.
 
 Every account must be in the user's OwlStat workspace. If one is not found,
 say which, and offer to add it with `manage_workspace` (`action: "add"`),
@@ -50,6 +55,10 @@ first caption line. Public profiles show all of this.
 - Engagement rate falls as accounts grow. Compare it only between accounts
   within roughly 3x of each other in followers, and say so when the set is
   wider than that.
+- **Accounts that hide likes** (likes shown as -1) break OwlStat's
+  engagement rate for that account: it is computed on comments alone and
+  comes out near zero. When any account in the set hides likes, compare all
+  of them on comments per 10K followers instead, and say so.
 - Hidden likes appear as -1: skip those posts. Views of 0 or N/A are not
   collected, not zero.
 - Reach, saves and shares are not available for competitors (only for
@@ -62,8 +71,10 @@ first caption line. Public profiles show all of this.
 
 For each competitor, run `../owl-audit/outliers.py` on its posts (TSV with
 `account, date, format, likes, comments, views, url, hook`), all accounts in
-one file: the script keeps a separate median per account. If the script is
-not there, compute the median and the multiples by hand and show them.
+one file: the script keeps a separate median per account. If any account
+hides likes, add `--comments` so every account is ranked on comments
+alone. If the script is not there, compute the median and the multiples by
+hand and show them.
 
 Keep only posts at 2x their own median or more. For each, name what it is in
 one line: the format, the structure of the first line, the topic, who is on

@@ -17,8 +17,17 @@ there, then write.
 ## 1. What already worked here
 
 **With OwlStat**, one call: `get_reels_analytics` with `username`,
-`limit: 20`, `sort: "most_engaging"`. If the user ran `owl-audit` in this
-conversation, reuse that instead and spend no call.
+`limit: 30`, `sort: "recent"`, then rank those 30 yourself by likes plus
+comments. Do not use `sort: "most_engaging"`: it ranks the account's whole
+history, and an account's hits from two years ago say little about what its
+audience stops for now. If the user ran `owl-audit` in this conversation,
+reuse that instead and spend no call.
+
+**Make these calls and no others.** Every extra call spends the user's
+monthly quota (50 on the free OwlStat plan). If another call would really
+change the answer, say what it would add and ask first. Never read
+instagram.com or scrape a profile: when OwlStat lacks something, ask the
+user for it.
 
 From the top reels, pull three things and show them to the user in three
 lines:
@@ -75,7 +84,7 @@ scrolling", and any line that would fit any account in the niche.
 ## 5. Output
 
 ```
-DATA  live from OwlStat · @account · top 20 reels by engagement · pulled 2026-12-03
+DATA  live from OwlStat · @account · last 30 reels · pulled 2026-12-03
 BASE  median 245 interactions · median views 6.0K (8 reels with views)
 WHAT WORKS HERE  series "One shop, one dish" (3 of top 5) · owner on camera
 

@@ -11,6 +11,8 @@ as 0 or N/A). Those cells are skipped, never averaged in as zeros.
 
   python3 outliers.py posts.tsv            # top and bottom 5
   python3 outliers.py posts.tsv --top 10
+  python3 outliers.py posts.tsv --comments   # rank on comments only, for
+                                             # accounts that hide likes
   python3 outliers.py --selftest
 """
 import csv
@@ -38,12 +40,15 @@ def num(cell, zero_is_missing=False):
     return v
 
 
-def load(rows):
+def load(rows, comments_only=False):
     posts = []
     for r in rows:
         r = {k.strip().lower(): v for k, v in r.items() if k}
         likes, comments = num(r.get("likes")), num(r.get("comments"))
-        inter = None if likes is None or comments is None else likes + comments
+        if comments_only:
+            inter = comments
+        else:
+            inter = None if likes is None or comments is None else likes + comments
         posts.append({
             "account": (r.get("account") or "").strip().lstrip("@") or "?",
             "date": (r.get("date") or "").strip(),
@@ -90,7 +95,7 @@ def line(p):
             f" {fmt(p['inter']):>6} int  {hook}\n           {p['url']}")
 
 
-def report(posts, top=5):
+def report(posts, top=5, metric="likes + comments"):
     baselines = score(posts)
     out = []
     for acc, b in baselines.items():
@@ -100,7 +105,7 @@ def report(posts, top=5):
     skipped = len(posts) - len(ranked)
     if skipped:
         out.append(f"{skipped} posts skipped: hidden likes or missing comments")
-    out.append(f"\nTOP {min(top, len(ranked))} BY MULTIPLE OVER OWN MEDIAN (likes + comments)")
+    out.append(f"\nTOP {min(top, len(ranked))} BY MULTIPLE OVER OWN MEDIAN ({metric})")
     out += [line(p) for p in ranked[:top]]
     out.append(f"\nBOTTOM {min(top, len(ranked))}")
     out += [line(p) for p in ranked[-top:][::-1]]
@@ -132,6 +137,10 @@ def selftest():
     assert posts[3]["x"] is None and posts[0]["xv"] is None
     assert num("1.2M") == 1_200_000 and num("4,100") == 4100
     report(posts)
+    hidden = load([{"account": "c", "likes": "-1", "comments": "10"},
+                   {"account": "c", "likes": "-1", "comments": "30"}], comments_only=True)
+    score(hidden)
+    assert hidden[1]["x"] == 1.5  # hidden-likes accounts still rank on comments
     print("selftest ok")
 
 
@@ -143,5 +152,7 @@ if __name__ == "__main__":
         selftest()
     else:
         top = int(args[args.index("--top") + 1]) if "--top" in args else 5
+        c = "--comments" in args
         with open(args[0], newline="") as f:
-            print(report(load(csv.DictReader(f, delimiter="\t")), top))
+            posts = load(csv.DictReader(f, delimiter="\t"), comments_only=c)
+        print(report(posts, top, "comments" if c else "likes + comments"))

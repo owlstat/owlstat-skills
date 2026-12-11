@@ -24,12 +24,22 @@ says so instead of filling the gap with folklore.
    and the number of posts behind each one.
 2. `get_content_breakdown` with `username`. Engagement per format and how
    much of the feed each format is.
-3. `get_top_posts` with `username`, `period: "30d"`, `limit: 10`. What
+3. `get_top_posts` with `username`, `period: "30d"`, `limit: 30`. What
    landed recently, which is where the angles come from.
 
 If the user ran `owl-audit` in this conversation, reuse its findings and skip
-call 3. The free OwlStat plan has 50 calls a month: never repeat a call whose
-answer you already have.
+call 3.
+
+**Make these calls and no others.** Every extra call spends the user's
+monthly quota (50 on the free OwlStat plan). If another call would really
+change the answer, say what it would add and ask first. Never read
+instagram.com or scrape a profile: when OwlStat lacks something, ask the
+user for it.
+
+Reading the numbers: hidden likes show as -1 (leave them out); views of 0
+or N/A were not collected (not zero); reach, saves and shares exist only
+for accounts connected to OwlStat through Meta, and for any other account
+the "Reach" line in `get_top_posts` is the view count, so call it views.
 
 **Without OwlStat**, ask for: how often they post now, which format got the
 most interactions in the last month, when their three best recent posts went

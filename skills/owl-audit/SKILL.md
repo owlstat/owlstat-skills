@@ -27,6 +27,12 @@ this order:
    Adds views for the reels that have them.
 3. `get_content_breakdown` with `username`. Averages per format.
 
+**Make these calls and no others.** Every extra call spends the user's
+monthly quota (50 on the free OwlStat plan). If another call would really
+change the answer, say what it would add and ask first. Never read
+instagram.com or scrape a profile: when OwlStat lacks something, ask the
+user for it.
+
 If a call says the account is not found, it is not in the user's OwlStat
 workspace yet: tell them to add it there (or offer `manage_workspace` with
 `action: "add"`, and call it only after they say yes), then stop. If a call

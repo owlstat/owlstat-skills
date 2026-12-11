@@ -31,6 +31,17 @@ with no data is not scored, and the total says so.
 The free OwlStat plan keeps 30 days of history: if the 90 days are not
 there, score growth and trend on what is, and say the window.
 
+**Make these calls and no others.** Every extra call spends the user's
+monthly quota (50 on the free OwlStat plan). If another call would really
+change the answer, say what it would add and ask first. Never read
+instagram.com or scrape a profile: when OwlStat lacks something, ask the
+user for it.
+
+Reading the numbers: hidden likes show as -1 (leave them out); views of 0
+or N/A were not collected (not zero); reach, saves and shares exist only
+for accounts connected to OwlStat through Meta, and for any other account
+the "Reach" line in `get_top_posts` is the view count, so call it views.
+
 Different OwlStat tools compute engagement rate over different windows, so
 they can disagree. Take every number in this skill from the calls above and
 name the source next to it.
